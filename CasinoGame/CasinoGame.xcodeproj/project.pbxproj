@@ -22,6 +22,11 @@
 		013 /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113 /* LobbyView.swift */; };
 		014 /* GameCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114 /* GameCardView.swift */; };
 		015 /* SlotGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115 /* SlotGameView.swift */; };
+		016 /* SymbolView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 116 /* SymbolView.swift */; };
+		017 /* ReelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 117 /* ReelView.swift */; };
+		018 /* ReelGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118 /* ReelGridView.swift */; };
+		019 /* BetControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119 /* BetControlView.swift */; };
+		020 /* SpinButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 120 /* SpinButton.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +46,11 @@
 		113 /* LobbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyView.swift; sourceTree = "<group>"; };
 		114 /* GameCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCardView.swift; sourceTree = "<group>"; };
 		115 /* SlotGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotGameView.swift; sourceTree = "<group>"; };
+		116 /* SymbolView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SymbolView.swift; sourceTree = "<group>"; };
+		117 /* ReelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelView.swift; sourceTree = "<group>"; };
+		118 /* ReelGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReelGridView.swift; sourceTree = "<group>"; };
+		119 /* BetControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetControlView.swift; sourceTree = "<group>"; };
+		120 /* SpinButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -200,6 +210,11 @@
 			isa = PBXGroup;
 			children = (
 				115 /* SlotGameView.swift */,
+				116 /* SymbolView.swift */,
+				117 /* ReelView.swift */,
+				118 /* ReelGridView.swift */,
+				119 /* BetControlView.swift */,
+				120 /* SpinButton.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -287,6 +302,11 @@
 				013 /* LobbyView.swift in Sources */,
 				014 /* GameCardView.swift in Sources */,
 				015 /* SlotGameView.swift in Sources */,
+				016 /* SymbolView.swift in Sources */,
+				017 /* ReelView.swift in Sources */,
+				018 /* ReelGridView.swift in Sources */,
+				019 /* BetControlView.swift in Sources */,
+				020 /* SpinButton.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
