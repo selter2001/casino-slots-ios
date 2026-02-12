@@ -104,7 +104,7 @@ struct DailyBonusView: View {
     }
 
     private func claimBonus() {
-        balance.claimDailyBonus(streakMultiplier: streakManager.streakMultiplier)
+        _ = balance.claimDailyBonus(streakMultiplier: streakManager.streakMultiplier)
         streakManager.recordLogin()
         HapticManager.shared.celebrateWin(tier: .big)
         SoundManager.shared.celebrateWin(tier: .big)
