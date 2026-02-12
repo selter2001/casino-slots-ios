@@ -2,12 +2,6 @@ import Foundation
 
 @Observable
 class SlotMachine {
-    // Nested type for tracking winning positions
-    struct WinPosition: Hashable {
-        let column: Int
-        let row: Int
-    }
-
     // Properties
     var reels: [Reel]
     var isSpinning: Bool = false
@@ -75,8 +69,10 @@ class SlotMachine {
             grid.append(rowSymbols)
         }
 
-        // Calculate payout
-        let (totalWin, positions) = payoutCalculator.calculatePayout(grid: grid, bet: currentBet)
+        // Calculate payout (will use gameInfo.paylinePatterns when implemented in Task 2)
+        // For now, using just horizontal patterns as placeholder
+        let horizontalPattern = HorizontalPaylines()
+        let (totalWin, positions, _) = payoutCalculator.calculatePayout(grid: grid, bet: currentBet, patterns: [horizontalPattern])
 
         // Apply winnings if any
         if totalWin > 0 {

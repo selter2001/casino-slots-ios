@@ -28,6 +28,8 @@
 		019 /* BetControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 119 /* BetControlView.swift */; };
 		020 /* SpinButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 120 /* SpinButton.swift */; };
 		021 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121 /* SoundManager.swift */; };
+		022 /* WinTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122 /* WinTier.swift */; };
+		023 /* PaylinePattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123 /* PaylinePattern.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -53,6 +55,8 @@
 		119 /* BetControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetControlView.swift; sourceTree = "<group>"; };
 		120 /* SpinButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinButton.swift; sourceTree = "<group>"; };
 		121 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
+		122 /* WinTier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinTier.swift; sourceTree = "<group>"; };
+		123 /* PaylinePattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaylinePattern.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -154,6 +158,7 @@
 				103 /* GameInfo.swift */,
 				104 /* Route.swift */,
 				107 /* CoinBalance.swift */,
+				122 /* WinTier.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -197,6 +202,7 @@
 			children = (
 				109 /* Reel.swift */,
 				110 /* SlotMachine.swift */,
+				123 /* PaylinePattern.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -311,6 +317,8 @@
 				019 /* BetControlView.swift in Sources */,
 				020 /* SpinButton.swift in Sources */,
 				021 /* SoundManager.swift in Sources */,
+				022 /* WinTier.swift in Sources */,
+				023 /* PaylinePattern.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
