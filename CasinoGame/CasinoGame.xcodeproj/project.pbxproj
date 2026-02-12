@@ -15,6 +15,9 @@
 		006 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 106 /* HapticManager.swift */; };
 		007 /* CoinBalance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107 /* CoinBalance.swift */; };
 		008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 108 /* Assets.xcassets */; };
+		009 /* Reel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 109 /* Reel.swift */; };
+		010 /* SlotMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110 /* SlotMachine.swift */; };
+		011 /* PayoutCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111 /* PayoutCalculator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +30,9 @@
 		106 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
 		107 /* CoinBalance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinBalance.swift; sourceTree = "<group>"; };
 		108 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		109 /* Reel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reel.swift; sourceTree = "<group>"; };
+		110 /* SlotMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotMachine.swift; sourceTree = "<group>"; };
+		111 /* PayoutCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayoutCalculator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -165,6 +171,8 @@
 		314 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				109 /* Reel.swift */,
+				110 /* SlotMachine.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -172,6 +180,7 @@
 		315 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				111 /* PayoutCalculator.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -259,6 +268,9 @@
 				005 /* Constants.swift in Sources */,
 				006 /* HapticManager.swift in Sources */,
 				007 /* CoinBalance.swift in Sources */,
+				009 /* Reel.swift in Sources */,
+				010 /* SlotMachine.swift in Sources */,
+				011 /* PayoutCalculator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
