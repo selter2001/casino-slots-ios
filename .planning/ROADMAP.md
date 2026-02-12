@@ -13,7 +13,7 @@ This roadmap delivers a polished iOS 17+ social casino slot machine app with 7-8
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation & Architecture** - Core loop with single game prototype, validated patterns ✅ COMPLETED 2026-02-12
-- [ ] **Phase 2: Complete Game Roster** - Scale to 7-8 games with grid variations and visual polish
+- [x] **Phase 2: Complete Game Roster** - Scale to 7-8 games with grid variations and visual polish ✅ COMPLETED 2026-02-12
 - [ ] **Phase 3: Economy & Retention** - Daily bonuses, streaks, rescue system
 - [ ] **Phase 4: Polish & Submission** - App Store compliance, final polish, launch
 
@@ -57,8 +57,8 @@ Plans:
 **Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 02-01-PLAN.md — Game engine: Symbol types (Wild/Scatter), 8 game configs, payline patterns (horizontal/diagonal/V), PayoutCalculator with Wild substitution, WinTier, Quick Spin, escalating haptics + audio
-- [ ] 02-02-PLAN.md — Views + VFX: Lobby for 8 games, variable grid layouts, neon payline highlights, particle win celebrations, Quick Spin toggle UI, win tier display + checkpoint
+- [x] 02-01-PLAN.md — Game engine: Symbol types (Wild/Scatter), 8 game configs, payline patterns (horizontal/diagonal/V), PayoutCalculator with Wild substitution, WinTier, Quick Spin, escalating haptics + audio — COMPLETED 2026-02-12 (~9min)
+- [x] 02-02-PLAN.md — Views + VFX: Lobby for 8 games, variable grid layouts, neon payline highlights, particle win celebrations, Quick Spin toggle UI, win tier display + checkpoint — COMPLETED 2026-02-12
 
 ### Phase 3: Economy & Retention
 **Goal**: Complete the virtual coin economy with daily bonuses, streak rewards, and rescue mechanics that prevent player depletion.
@@ -105,7 +105,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Architecture | 2/2 | ✅ Complete | 2026-02-12 |
-| 2. Complete Game Roster | 0/2 | Planned | - |
+| 2. Complete Game Roster | 2/2 | ✅ Complete | 2026-02-12 |
 | 3. Economy & Retention | 0/TBD | Not started | - |
 | 4. Polish & Submission | 0/TBD | Not started | - |
 
