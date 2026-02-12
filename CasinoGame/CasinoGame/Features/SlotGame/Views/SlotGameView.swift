@@ -6,6 +6,8 @@ struct SlotGameView: View {
 
     @State private var machine: SlotMachine
     @State private var showWinOverlay = false
+    @State private var showCelebration = false
+    @State private var showPaylines = false
 
     private static let numberFormatter: NumberFormatter = {
         let f = NumberFormatter()
@@ -76,6 +78,16 @@ struct SlotGameView: View {
             // Reel grid
             ReelGridView(machine: machine)
                 .padding(.horizontal)
+                .overlay {
+                    if showPaylines && !machine.winningPositions.isEmpty {
+                        PaylineOverlayView(
+                            winningPositions: machine.winningPositions,
+                            rows: machine.gameInfo.rows,
+                            columns: machine.gameInfo.columns,
+                            gameAccentColor: machine.gameInfo.accentColor
+                        )
+                    }
+                }
 
             Spacer()
 
@@ -99,16 +111,49 @@ struct SlotGameView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.background.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
+        .overlay {
+            if showCelebration, let tier = machine.lastWinTier {
+                WinCelebrationView(tier: tier, isActive: showCelebration) {
+                    showCelebration = false
+                }
+            }
+        }
+        .onChange(of: machine.isSpinning) { old, new in
+            // Clear overlays when new spin starts
+            if new {
+                showPaylines = false
+                showCelebration = false
+            }
+        }
         .onChange(of: machine.lastWinAmount) { old, new in
             if new > 0, let tier = machine.lastWinTier {
+                // Trigger celebrations and overlays
+                showPaylines = true
+                showCelebration = true
+
+                // Haptics and sound
                 HapticManager.shared.celebrateWin(tier: tier)
                 SoundManager.shared.celebrateWin(tier: tier)
+
+                // Auto-hide paylines after 3 seconds
+                DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) {
+                    withAnimation(.easeOut(duration: 0.3)) {
+                        showPaylines = false
+                    }
+                }
             }
         }
         .onChange(of: machine.scatterCount) { old, new in
             if new >= 3 {
                 HapticManager.shared.scatterHit()
                 SoundManager.shared.scatterHit()
+
+                // Trigger a brief scatter celebration burst
+                // Use .small tier for a quick burst effect
+                showCelebration = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                    showCelebration = false
+                }
             }
         }
     }

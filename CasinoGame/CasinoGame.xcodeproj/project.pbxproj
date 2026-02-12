@@ -30,6 +30,8 @@
 		021 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121 /* SoundManager.swift */; };
 		022 /* WinTier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122 /* WinTier.swift */; };
 		023 /* PaylinePattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123 /* PaylinePattern.swift */; };
+		024 /* WinCelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 124 /* WinCelebrationView.swift */; };
+		025 /* PaylineOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125 /* PaylineOverlayView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -57,6 +59,8 @@
 		121 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		122 /* WinTier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinTier.swift; sourceTree = "<group>"; };
 		123 /* PaylinePattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaylinePattern.swift; sourceTree = "<group>"; };
+		124 /* WinCelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinCelebrationView.swift; sourceTree = "<group>"; };
+		125 /* PaylineOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaylineOverlayView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -224,6 +228,8 @@
 				118 /* ReelGridView.swift */,
 				119 /* BetControlView.swift */,
 				120 /* SpinButton.swift */,
+				124 /* WinCelebrationView.swift */,
+				125 /* PaylineOverlayView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -319,6 +325,8 @@
 				021 /* SoundManager.swift in Sources */,
 				022 /* WinTier.swift in Sources */,
 				023 /* PaylinePattern.swift in Sources */,
+				024 /* WinCelebrationView.swift in Sources */,
+				025 /* PaylineOverlayView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
