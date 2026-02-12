@@ -18,6 +18,10 @@
 		009 /* Reel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 109 /* Reel.swift */; };
 		010 /* SlotMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110 /* SlotMachine.swift */; };
 		011 /* PayoutCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111 /* PayoutCalculator.swift */; };
+		012 /* CoinBalanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 112 /* CoinBalanceView.swift */; };
+		013 /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 113 /* LobbyView.swift */; };
+		014 /* GameCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 114 /* GameCardView.swift */; };
+		015 /* SlotGameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 115 /* SlotGameView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +37,10 @@
 		109 /* Reel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reel.swift; sourceTree = "<group>"; };
 		110 /* SlotMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotMachine.swift; sourceTree = "<group>"; };
 		111 /* PayoutCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayoutCalculator.swift; sourceTree = "<group>"; };
+		112 /* CoinBalanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinBalanceView.swift; sourceTree = "<group>"; };
+		113 /* LobbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyView.swift; sourceTree = "<group>"; };
+		114 /* GameCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameCardView.swift; sourceTree = "<group>"; };
+		115 /* SlotGameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotGameView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -150,6 +158,7 @@
 		311 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				112 /* CoinBalanceView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -164,6 +173,8 @@
 		313 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				113 /* LobbyView.swift */,
+				114 /* GameCardView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -188,6 +199,7 @@
 		316 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				115 /* SlotGameView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -271,6 +283,10 @@
 				009 /* Reel.swift in Sources */,
 				010 /* SlotMachine.swift in Sources */,
 				011 /* PayoutCalculator.swift in Sources */,
+				012 /* CoinBalanceView.swift in Sources */,
+				013 /* LobbyView.swift in Sources */,
+				014 /* GameCardView.swift in Sources */,
+				015 /* SlotGameView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

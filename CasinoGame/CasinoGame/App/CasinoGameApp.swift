@@ -2,9 +2,23 @@ import SwiftUI
 
 @main
 struct CasinoGameApp: App {
+    @State private var navigationPath: [Route] = []
+    @State private var coinBalance = CoinBalance()
+
     var body: some Scene {
         WindowGroup {
-            Text("CasinoGame")
+            NavigationStack(path: $navigationPath) {
+                LobbyView(balance: coinBalance, navigationPath: $navigationPath)
+                    .navigationDestination(for: Route.self) { route in
+                        switch route {
+                        case .slotGame(let gameId):
+                            if let gameInfo = GameInfo.allGames.first(where: { $0.id == gameId }) {
+                                SlotGameView(gameInfo: gameInfo, balance: coinBalance)
+                            }
+                        }
+                    }
+            }
+            .preferredColorScheme(.dark)
         }
     }
 }
