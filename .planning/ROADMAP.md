@@ -36,7 +36,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 01-01-PLAN.md — Xcode project scaffold, data models, game engine (SlotMachine, PayoutCalculator, CoinBalance)
+- [x] 01-01-PLAN.md — Xcode project scaffold, data models, game engine (SlotMachine, PayoutCalculator, CoinBalance) — COMPLETED 2026-02-12 (8min)
 - [ ] 01-02-PLAN.md — Complete UI views, reel animations, lobby, navigation, haptics wiring
 
 ### Phase 2: Complete Game Roster
