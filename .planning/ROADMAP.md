@@ -73,10 +73,11 @@ Plans:
   3. User receives rescue coins when balance hits zero, preventing game-over
   4. User can view streak progress and next bonus countdown in lobby
 
-**Plans**: TBD (estimated 1-2 plans)
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 03-01: TBD during planning
+- [ ] 03-01-PLAN.md — Economy models: StreakManager, DateProviding protocol, CoinBalance extension (daily bonus + rescue coins)
+- [ ] 03-02-PLAN.md — Economy views: DailyBonusView, StreakProgressView, LobbyView integration, rescue coins trigger + checkpoint
 
 ### Phase 4: Polish & Submission
 **Goal**: App Store compliance with Guideline 5.3 (social casino disclaimers), final performance validation, and launch readiness.
@@ -106,7 +107,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation & Architecture | 2/2 | ✅ Complete | 2026-02-12 |
 | 2. Complete Game Roster | 2/2 | ✅ Complete | 2026-02-12 |
-| 3. Economy & Retention | 0/TBD | Not started | - |
+| 3. Economy & Retention | 0/2 | Not started | - |
 | 4. Polish & Submission | 0/TBD | Not started | - |
 
 ---
