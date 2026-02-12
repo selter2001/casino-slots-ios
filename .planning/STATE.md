@@ -6,23 +6,23 @@ See: .planning/PROJECT.md (updated 2026-02-12)
 
 **Core value:** Satisfying, polished slot machine experience — smooth spinning animations, rewarding win feedback (haptics, visuals, sound), and compelling lobby that makes players want to try every machine.
 
-**Current focus:** Phase 2 complete — Ready for Phase 3 (Economy & Retention)
+**Current focus:** Phase 3 (Economy & Retention) — In progress
 
 ## Current Position
 
-Phase: 2 of 4 (Complete Game Roster) — COMPLETED
-Plan: 2 of 2 in current phase — COMPLETED
-Status: Phase complete, ready for Phase 3 planning
-Last activity: 2026-02-12 — Completed 02-02-PLAN.md (Views + VFX) with checkpoint approved
+Phase: 3 of 4 (Economy & Retention)
+Plan: 1 of 2 in current phase — COMPLETED
+Status: In progress
+Last activity: 2026-02-13 — Completed 03-01-PLAN.md (Economy data models)
 
-Progress: [████████████████░░░░] 50%
+Progress: [█████████████████░░░] 55%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: ~13 minutes
-- Total execution time: ~0.87 hours
+- Total plans completed: 5
+- Average duration: ~10 minutes
+- Total execution time: ~0.93 hours
 
 **By Phase:**
 
@@ -30,13 +30,15 @@ Progress: [████████████████░░░░] 50%
 |-------|-------|-------|----------|
 | 01-foundation-architecture | 2 | ~33min | ~17min |
 | 02-complete-game-roster | 2 | ~19min | ~10min |
+| 03-economy-retention | 1 | ~3min | ~3min |
 
 **Recent Trend:**
 - Plan 01-01: 8min (scaffold + engine)
 - Plan 01-02: ~25min (UI + animations, 3 animation iterations)
 - Plan 02-01: ~9min (8 games + Wild/Scatter logic)
 - Plan 02-02: ~10min (views + VFX + checkpoint fixes)
-- Trend: Velocity improving as patterns stabilize
+- Plan 03-01: ~3min (economy data models)
+- Trend: Velocity improving significantly, patterns well-established
 
 *Updated after each plan completion*
 
@@ -85,6 +87,14 @@ Recent decisions affecting current work:
 - Wild badge ("W" yellow circle) and Scatter badge (sparkle cyan circle) on SymbolView
 - Dynamic symbol sizing: 50pt for 3-row, 40pt for 4-row grids
 
+**From Plan 03-01:**
+- DateProviding protocol for injectable date sources — enables unit testing of time-based logic
+- Streak multiplier thresholds: 1x (days 0-2), 2x (3-6), 3x (7-13), 5x (14+)
+- Daily bonus base: 500 coins (multiplied by streak)
+- Rescue coins: 250 coins (when balance=0, daily cooldown)
+- Calendar.isDateInToday for daily cooldown checks — timezone-aware
+- Codable struct pattern for UserDefaults persistence (StreakData)
+
 ### Pending Todos
 
 None yet.
@@ -95,10 +105,10 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-12 (phase 2 execution complete)
-Stopped at: Phase 2 complete, ready for Phase 3 planning
-Resume command: `/gsd:plan-phase 3`
+Last session: 2026-02-13 (plan 03-01 execution complete)
+Stopped at: Plan 03-01 complete, ready for Plan 03-02 (Daily Bonus UI)
+Resume file: .planning/phases/03-economy-retention/03-02-PLAN.md
 
 ---
 *State initialized: 2026-02-12*
-*Last updated: 2026-02-12*
+*Last updated: 2026-02-13*
