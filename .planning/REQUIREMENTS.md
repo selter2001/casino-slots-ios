@@ -81,46 +81,52 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LOBBY-01 | — | Pending |
-| LOBBY-02 | — | Pending |
-| LOBBY-03 | — | Pending |
-| LOBBY-04 | — | Pending |
-| SLOT-01 | — | Pending |
-| SLOT-02 | — | Pending |
-| SLOT-03 | — | Pending |
-| SLOT-04 | — | Pending |
-| SLOT-05 | — | Pending |
-| SLOT-06 | — | Pending |
-| SLOT-07 | — | Pending |
-| SLOT-08 | — | Pending |
-| SLOT-09 | — | Pending |
-| GAME-01 | — | Pending |
-| GAME-02 | — | Pending |
-| GAME-03 | — | Pending |
-| GAME-04 | — | Pending |
-| GAME-05 | — | Pending |
-| ECON-01 | — | Pending |
-| ECON-02 | — | Pending |
-| ECON-03 | — | Pending |
-| ECON-04 | — | Pending |
-| ECON-05 | — | Pending |
-| ECON-06 | — | Pending |
-| VFX-01 | — | Pending |
-| VFX-02 | — | Pending |
-| VFX-03 | — | Pending |
-| VFX-04 | — | Pending |
-| VFX-05 | — | Pending |
-| VFX-06 | — | Pending |
-| VFX-07 | — | Pending |
-| FEED-01 | — | Pending |
-| FEED-02 | — | Pending |
-| FEED-03 | — | Pending |
+| LOBBY-01 | Phase 1 | Pending |
+| LOBBY-02 | Phase 1 | Pending |
+| LOBBY-03 | Phase 1 | Pending |
+| LOBBY-04 | Phase 1 | Pending |
+| SLOT-01 | Phase 1 | Pending |
+| SLOT-02 | Phase 1 | Pending |
+| SLOT-03 | Phase 1 | Pending |
+| SLOT-04 | Phase 1 | Pending |
+| SLOT-05 | Phase 2 | Pending |
+| SLOT-06 | Phase 1 | Pending |
+| SLOT-07 | Phase 2 | Pending |
+| SLOT-08 | Phase 2 | Pending |
+| SLOT-09 | Phase 2 | Pending |
+| GAME-01 | Phase 2 | Pending |
+| GAME-02 | Phase 1 | Pending |
+| GAME-03 | Phase 2 | Pending |
+| GAME-04 | Phase 2 | Pending |
+| GAME-05 | Phase 2 | Pending |
+| ECON-01 | Phase 1 | Pending |
+| ECON-02 | Phase 1 | Pending |
+| ECON-03 | Phase 1 | Pending |
+| ECON-04 | Phase 3 | Pending |
+| ECON-05 | Phase 3 | Pending |
+| ECON-06 | Phase 3 | Pending |
+| VFX-01 | Phase 1 | Pending |
+| VFX-02 | Phase 1 | Pending |
+| VFX-03 | Phase 2 | Pending |
+| VFX-04 | Phase 2 | Pending |
+| VFX-05 | Phase 2 | Pending |
+| VFX-06 | Phase 2 | Pending |
+| VFX-07 | Phase 1 | Pending |
+| FEED-01 | Phase 1 | Pending |
+| FEED-02 | Phase 2 | Pending |
+| FEED-03 | Phase 2 | Pending |
 
 **Coverage:**
 - v1 requirements: 34 total
-- Mapped to phases: 0
-- Unmapped: 34
+- Mapped to phases: 34
+- Unmapped: 0
+
+**Phase Distribution:**
+- Phase 1 (Foundation & Architecture): 17 requirements
+- Phase 2 (Complete Game Roster): 14 requirements
+- Phase 3 (Economy & Retention): 3 requirements
+- Phase 4 (Polish & Submission): 0 requirements (polish only)
 
 ---
 *Requirements defined: 2026-02-12*
-*Last updated: 2026-02-12 after initial definition*
+*Last updated: 2026-02-12 after roadmap creation*
