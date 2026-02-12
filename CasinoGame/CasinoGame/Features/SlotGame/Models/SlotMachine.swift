@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 
 @Observable
 class SlotMachine {
@@ -8,6 +9,23 @@ class SlotMachine {
     var currentBet: Int
     var lastWinAmount: Int = 0
     var winningPositions: Set<WinPosition> = []
+    var lastWinTier: WinTier? = nil
+    var scatterCount: Int = 0
+
+    // Quick Spin mode - persisted across app restarts
+    var quickSpinEnabled: Bool {
+        get { UserDefaults.standard.bool(forKey: "quickSpinEnabled") }
+        set { UserDefaults.standard.set(newValue, forKey: "quickSpinEnabled") }
+    }
+
+    // Computed timing properties that respect Quick Spin
+    var spinDuration: TimeInterval {
+        quickSpinEnabled ? 0.6 : 1.0
+    }
+
+    var reelStaggerDelay: TimeInterval {
+        quickSpinEnabled ? 0.15 : 0.3
+    }
 
     let gameInfo: GameInfo
     private let payoutCalculator = PayoutCalculator()
@@ -16,7 +34,7 @@ class SlotMachine {
     init(gameInfo: GameInfo) {
         self.gameInfo = gameInfo
         self.currentBet = gameInfo.minBet
-        self.reels = (0..<gameInfo.columns).map { _ in Reel(rowCount: gameInfo.rows) }
+        self.reels = (0..<gameInfo.columns).map { _ in Reel(rowCount: gameInfo.rows, symbolSet: gameInfo.symbolSet) }
     }
 
     // Spin the reels (async with staggered reel stops)
@@ -32,16 +50,19 @@ class SlotMachine {
         isSpinning = true
         lastWinAmount = 0
         winningPositions = []
+        lastWinTier = nil
+        scatterCount = 0
 
         // Randomize all reels
         for i in 0..<reels.count {
-            reels[i].randomize()
+            reels[i].randomize(symbolSet: gameInfo.symbolSet)
         }
 
         // Staggered reel stops with async Task
         Task { @MainActor in
-            let baseDelay: UInt64 = 1_000_000_000 // 1 second in nanoseconds
-            let reelDelay: UInt64 = 300_000_000   // 0.3 seconds
+            // Use Quick Spin timing if enabled
+            let baseDelay: UInt64 = UInt64(spinDuration * 1_000_000_000)
+            let reelDelay: UInt64 = UInt64(reelStaggerDelay * 1_000_000_000)
 
             // Calculate total delay for all reels to stop
             let totalDelay = baseDelay + (UInt64(reels.count - 1) * reelDelay)
@@ -69,15 +90,19 @@ class SlotMachine {
             grid.append(rowSymbols)
         }
 
-        // Calculate payout (will use gameInfo.paylinePatterns when implemented in Task 2)
-        // For now, using just horizontal patterns as placeholder
-        let horizontalPattern = HorizontalPaylines()
-        let (totalWin, positions, _) = payoutCalculator.calculatePayout(grid: grid, bet: currentBet, patterns: [horizontalPattern])
+        // Calculate payout using game-specific payline patterns
+        let (totalWin, positions, scatter) = payoutCalculator.calculatePayout(grid: grid, bet: currentBet, patterns: gameInfo.paylinePatterns)
+
+        // Store results
+        scatterCount = scatter
+        lastWinAmount = totalWin
+        winningPositions = positions
+
+        // Classify win tier
+        lastWinTier = WinTier.classify(winAmount: totalWin, bet: currentBet)
 
         // Apply winnings if any
         if totalWin > 0 {
-            lastWinAmount = totalWin
-            winningPositions = positions
             balance.addWinnings(totalWin)
         }
     }

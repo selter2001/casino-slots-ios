@@ -67,7 +67,7 @@ class SoundManager {
         playTone(frequency: 800, duration: 0.04, volume: 0.2)
     }
 
-    // Win: ascending cheerful notes (C-E-G)
+    // Small win: ascending cheerful notes (C-E-G)
     func win() {
         playTone(frequency: 523.25, duration: 0.15, volume: 0.25) // C5
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
@@ -89,6 +89,71 @@ class SoundManager {
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             self.playTone(frequency: 1046.50, duration: 0.35, volume: 0.35) // C6
+        }
+    }
+
+    // Mega win: extended fanfare (C-E-G-C-E ascending with increasing volume)
+    func megaWin() {
+        playTone(frequency: 523.25, duration: 0.12, volume: 0.25)  // C5
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            self.playTone(frequency: 659.25, duration: 0.12, volume: 0.28)  // E5
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            self.playTone(frequency: 783.99, duration: 0.12, volume: 0.32)  // G5
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            self.playTone(frequency: 1046.50, duration: 0.12, volume: 0.36) // C6
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            self.playTone(frequency: 1318.51, duration: 0.35, volume: 0.4)  // E6
+        }
+    }
+
+    // Jackpot: full celebration fanfare (C-E-G-C-E-G with sustained final note)
+    func jackpotWin() {
+        playTone(frequency: 523.25, duration: 0.1, volume: 0.35)  // C5
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+            self.playTone(frequency: 659.25, duration: 0.1, volume: 0.37)  // E5
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.16) {
+            self.playTone(frequency: 783.99, duration: 0.1, volume: 0.39)  // G5
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) {
+            self.playTone(frequency: 1046.50, duration: 0.1, volume: 0.41) // C6
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.32) {
+            self.playTone(frequency: 1318.51, duration: 0.1, volume: 0.43) // E6
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            // Sustained final note with no fade-out
+            if let buffer = self.toneBuffer(frequency: 1567.98, duration: 0.5, volume: 0.45, fadeOut: false) { // G6
+                self.playerNode.scheduleBuffer(buffer, completionHandler: nil)
+            }
+        }
+    }
+
+    // Scatter hit: distinctive sparkle sound (descending high frequency)
+    func scatterHit() {
+        playTone(frequency: 2000, duration: 0.04, volume: 0.15)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.03) {
+            self.playTone(frequency: 1500, duration: 0.04, volume: 0.15)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.06) {
+            self.playTone(frequency: 1000, duration: 0.04, volume: 0.15)
+        }
+    }
+
+    // Tiered win celebration - convenience method
+    func celebrateWin(tier: WinTier) {
+        switch tier {
+        case .small:
+            win()
+        case .big:
+            bigWin()
+        case .mega:
+            megaWin()
+        case .jackpot:
+            jackpotWin()
         }
     }
 

@@ -5,12 +5,12 @@ struct Reel: Identifiable {
     var symbols: [Symbol]
 
     // Initialize reel with random symbols for the given row count
-    init(rowCount: Int) {
-        self.symbols = Symbol.random(count: rowCount)
+    init(rowCount: Int, symbolSet: Symbol.GameSymbolSet) {
+        self.symbols = symbolSet.random(count: rowCount)
     }
 
     // Replace all symbols with new random ones
-    mutating func randomize() {
-        symbols = Symbol.random(count: symbols.count)
+    mutating func randomize(symbolSet: Symbol.GameSymbolSet) {
+        symbols = symbolSet.random(count: symbols.count)
     }
 }
