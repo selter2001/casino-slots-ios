@@ -33,11 +33,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. User can adjust bet size before spinning
   5. User experiences haptic feedback when spin starts and wins are detected
 
-**Plans**: TBD (estimated 2-3 plans)
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 01-01: TBD during planning
-- [ ] 01-02: TBD during planning
+- [ ] 01-01-PLAN.md — Xcode project scaffold, data models, game engine (SlotMachine, PayoutCalculator, CoinBalance)
+- [ ] 01-02-PLAN.md — Complete UI views, reel animations, lobby, navigation, haptics wiring
 
 ### Phase 2: Complete Game Roster
 **Goal**: Scale to 7-8 unique slot machines with multiple grid sizes (3x3, 5x3, 4x4), complete win detection system, and Total Casino visual polish with particle effects.
@@ -104,7 +104,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Architecture | 0/TBD | Not started | - |
+| 1. Foundation & Architecture | 0/2 | Planning complete | - |
 | 2. Complete Game Roster | 0/TBD | Not started | - |
 | 3. Economy & Retention | 0/TBD | Not started | - |
 | 4. Polish & Submission | 0/TBD | Not started | - |
