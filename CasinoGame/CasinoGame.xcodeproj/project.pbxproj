@@ -32,6 +32,8 @@
 		023 /* PaylinePattern.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123 /* PaylinePattern.swift */; };
 		024 /* WinCelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 124 /* WinCelebrationView.swift */; };
 		025 /* PaylineOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125 /* PaylineOverlayView.swift */; };
+		026 /* DateProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126 /* DateProviding.swift */; };
+		027 /* StreakManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 127 /* StreakManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -61,6 +63,8 @@
 		123 /* PaylinePattern.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaylinePattern.swift; sourceTree = "<group>"; };
 		124 /* WinCelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WinCelebrationView.swift; sourceTree = "<group>"; };
 		125 /* PaylineOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaylineOverlayView.swift; sourceTree = "<group>"; };
+		126 /* DateProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateProviding.swift; sourceTree = "<group>"; };
+		127 /* StreakManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -163,6 +167,8 @@
 				104 /* Route.swift */,
 				107 /* CoinBalance.swift */,
 				122 /* WinTier.swift */,
+				126 /* DateProviding.swift */,
+				127 /* StreakManager.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -327,6 +333,8 @@
 				023 /* PaylinePattern.swift in Sources */,
 				024 /* WinCelebrationView.swift in Sources */,
 				025 /* PaylineOverlayView.swift in Sources */,
+				026 /* DateProviding.swift in Sources */,
+				027 /* StreakManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
