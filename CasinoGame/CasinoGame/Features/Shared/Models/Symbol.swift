@@ -111,7 +111,7 @@ extension Symbol {
         Symbol(name: "Bolt", sfSymbolName: "bolt.fill", multiplier: 3, color: .orange, type: .standard),
         Symbol(name: "Flame", sfSymbolName: "flame.fill", multiplier: 5, color: .red, type: .standard),
         Symbol(name: "Bell", sfSymbolName: "bell.fill", multiplier: 8, color: .yellow, type: .standard),
-        Symbol(name: "Clover", sfSymbolName: "clover.fill", multiplier: 12, color: .green, type: .standard),
+        Symbol(name: "Clover", sfSymbolName: "suit.club.fill", multiplier: 12, color: .green, type: .standard),
         Symbol(name: "Trophy", sfSymbolName: "trophy.fill", multiplier: 20, color: Color(red: 1.0, green: 0.84, blue: 0.0), type: .standard),
         Symbol(name: "Wild", sfSymbolName: "star.circle.fill", multiplier: 5, color: .yellow, type: .wild),
         Symbol(name: "Scatter", sfSymbolName: "sparkles", multiplier: 0, color: .white, type: .scatter)
@@ -134,7 +134,7 @@ extension Symbol {
         Symbol(name: "Heart", sfSymbolName: "heart.fill", multiplier: 2, color: .red, type: .standard),
         Symbol(name: "Star", sfSymbolName: "star.fill", multiplier: 3, color: Color(red: 1.0, green: 0.84, blue: 0.0), type: .standard),
         Symbol(name: "Bell", sfSymbolName: "bell.fill", multiplier: 5, color: .yellow, type: .standard),
-        Symbol(name: "Clover", sfSymbolName: "clover.fill", multiplier: 8, color: .green, type: .standard),
+        Symbol(name: "Clover", sfSymbolName: "suit.club.fill", multiplier: 8, color: .green, type: .standard),
         Symbol(name: "Leaf", sfSymbolName: "leaf.fill", multiplier: 12, color: .pink, type: .standard),
         Symbol(name: "Sun", sfSymbolName: "sun.max.fill", multiplier: 20, color: .orange, type: .standard),
         Symbol(name: "Wild", sfSymbolName: "star.circle.fill", multiplier: 5, color: .yellow, type: .wild),
