@@ -6,7 +6,7 @@ struct ReelGridView: View {
     @State private var reelSpinning: [Bool] = []
 
     var body: some View {
-        HStack(spacing: Theme.reelSpacing) {
+        HStack(spacing: Theme.reelSpacing + 2) {
             ForEach(Array(machine.reels.enumerated()), id: \.offset) { index, reel in
                 let winningRows = winningRowsForColumn(index)
                 let isThisReelSpinning = index < reelSpinning.count ? reelSpinning[index] : false
@@ -24,26 +24,28 @@ struct ReelGridView: View {
                 .fill(Theme.backgroundLight.opacity(0.2))
                 .overlay(
                     RoundedRectangle(cornerRadius: Theme.cornerRadius)
-                        .stroke(Theme.gold.opacity(0.2), lineWidth: 1)
+                        .stroke(Theme.gold.opacity(0.3), lineWidth: 1)
                 )
         )
         .onChange(of: machine.isSpinning) { old, new in
             if new {
-                // Started spinning - set all reels to spinning
-                reelSpinning = Array(repeating: true, count: machine.reels.count)
-            } else {
-                // Finished spinning - stagger the visual stop
-                for index in machine.reels.indices {
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.6).delay(Double(index) * 0.2)) {
-                        reelSpinning[index] = false
-                    }
+                // All reels start spinning at once
+                withAnimation(.easeIn(duration: 0.2)) {
+                    reelSpinning = Array(repeating: true, count: machine.reels.count)
                 }
-
-                // Trigger haptic for each reel stop
+            } else {
+                // Stagger the visual stop left-to-right
                 for index in machine.reels.indices {
-                    Task {
-                        try? await Task.sleep(for: .seconds(Double(index) * 0.2))
+                    let delay = Double(index) * 0.25
+
+                    DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) {
+                            if index < reelSpinning.count {
+                                reelSpinning[index] = false
+                            }
+                        }
                         HapticManager.shared.reelStop()
+                        SoundManager.shared.reelStop()
                     }
                 }
             }

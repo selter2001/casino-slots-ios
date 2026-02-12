@@ -9,6 +9,7 @@ struct SpinButton: View {
         Button {
             HapticManager.shared.prepare()
             HapticManager.shared.spinStart()
+            SoundManager.shared.spinStart()
             action()
         } label: {
             Text(isSpinning ? "SPINNING..." : "SPIN")

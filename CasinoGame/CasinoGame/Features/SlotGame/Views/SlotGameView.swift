@@ -5,6 +5,14 @@ struct SlotGameView: View {
     let balance: CoinBalance
 
     @State private var machine: SlotMachine
+    @State private var showWinOverlay = false
+
+    private static let numberFormatter: NumberFormatter = {
+        let f = NumberFormatter()
+        f.numberStyle = .decimal
+        f.groupingSeparator = ","
+        return f
+    }()
 
     init(gameInfo: GameInfo, balance: CoinBalance) {
         self.gameInfo = gameInfo
@@ -29,16 +37,28 @@ struct SlotGameView: View {
             Spacer()
 
             // Win display
-            if machine.lastWinAmount > 0 {
-                Text("WIN \(formattedWinAmount)!")
-                    .font(.system(size: 36, weight: .bold, design: .rounded))
-                    .foregroundStyle(Theme.winGlow)
-                    .contentTransition(.numericText())
-                    .shadow(color: Theme.winGlow.opacity(0.5), radius: 10)
-            } else {
-                Text(" ")
-                    .font(.system(size: 36, weight: .bold, design: .rounded))
+            ZStack {
+                if machine.lastWinAmount > 0 && !machine.isSpinning {
+                    VStack(spacing: 4) {
+                        Text("WIN")
+                            .font(.system(size: 18, weight: .bold, design: .rounded))
+                            .foregroundStyle(Theme.gold)
+
+                        Text(Self.numberFormatter.string(from: NSNumber(value: machine.lastWinAmount)) ?? "\(machine.lastWinAmount)")
+                            .font(.system(size: 42, weight: .black, design: .rounded))
+                            .foregroundStyle(Theme.winGlow)
+                            .contentTransition(.numericText())
+                            .shadow(color: Theme.winGlow.opacity(0.6), radius: 16)
+                            .shadow(color: Theme.winGlow.opacity(0.3), radius: 32)
+                    }
+                    .transition(.scale.combined(with: .opacity))
+                } else {
+                    Text(" ")
+                        .font(.system(size: 42, weight: .black, design: .rounded))
+                }
             }
+            .animation(.spring(response: 0.4, dampingFraction: 0.6), value: machine.lastWinAmount)
+            .frame(height: 70)
 
             // Reel grid
             ReelGridView(machine: machine)
@@ -70,17 +90,12 @@ struct SlotGameView: View {
             if new > 0 {
                 if new > machine.currentBet * 10 {
                     HapticManager.shared.bigWin()
+                    SoundManager.shared.bigWin()
                 } else {
                     HapticManager.shared.win()
+                    SoundManager.shared.win()
                 }
             }
         }
-    }
-
-    private var formattedWinAmount: String {
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.groupingSeparator = ","
-        return formatter.string(from: NSNumber(value: machine.lastWinAmount)) ?? "\(machine.lastWinAmount)"
     }
 }

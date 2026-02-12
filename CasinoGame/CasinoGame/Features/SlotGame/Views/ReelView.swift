@@ -5,20 +5,61 @@ struct ReelView: View {
     let isSpinning: Bool
     let winningRows: Set<Int>
 
+    @State private var spinOffset: CGFloat = 0
+    @State private var displayedSymbols: [Symbol]?
+
+    private var symbols: [Symbol] {
+        displayedSymbols ?? reel.symbols
+    }
+
     var body: some View {
         VStack(spacing: Theme.reelSpacing) {
-            ForEach(Array(reel.symbols.enumerated()), id: \.element.id) { index, symbol in
-                SymbolView(symbol: symbol, isWinning: winningRows.contains(index))
+            ForEach(Array(symbols.enumerated()), id: \.offset) { index, symbol in
+                SymbolView(
+                    symbol: symbol,
+                    isWinning: !isSpinning && winningRows.contains(index)
+                )
             }
         }
         .padding(8)
         .background(
-            RoundedRectangle(cornerRadius: Theme.cornerRadius)
+            RoundedRectangle(cornerRadius: 12)
                 .fill(Theme.backgroundLight.opacity(0.3))
         )
-        .blur(radius: isSpinning ? 4 : 0)
-        .offset(y: isSpinning ? -20 : 0)
-        .animation(.easeInOut(duration: 0.15).repeatForever(autoreverses: true), value: isSpinning)
-        .animation(.spring(response: 0.4, dampingFraction: 0.6), value: isSpinning)
+        .offset(y: spinOffset)
+        .blur(radius: isSpinning ? 5 : 0)
+        .animation(.spring(response: 0.35, dampingFraction: 0.5), value: isSpinning)
+        .onChange(of: isSpinning) { _, spinning in
+            if spinning {
+                startSpinCycling()
+            } else {
+                stopSpinCycling()
+            }
+        }
+    }
+
+    private func startSpinCycling() {
+        // Rapidly cycle random symbols during spin
+        func cycle() {
+            guard isSpinning else { return }
+            displayedSymbols = Symbol.random(count: reel.symbols.count)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+                cycle()
+            }
+        }
+        cycle()
+    }
+
+    private func stopSpinCycling() {
+        // Show final reel symbols with a bounce
+        displayedSymbols = nil
+        withAnimation(.spring(response: 0.3, dampingFraction: 0.4)) {
+            spinOffset = -8
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            withAnimation(.spring(response: 0.25, dampingFraction: 0.6)) {
+                spinOffset = 0
+            }
+        }
     }
 }
