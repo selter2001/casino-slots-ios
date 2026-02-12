@@ -26,7 +26,6 @@ struct WinCelebrationView: View {
                 // Particle system
                 Canvas { context, size in
                     for particle in particles {
-                        let center = CGPoint(x: particle.x, y: particle.y)
                         let circle = Circle().path(in: CGRect(
                             x: particle.x - particle.size / 2,
                             y: particle.y - particle.size / 2,
