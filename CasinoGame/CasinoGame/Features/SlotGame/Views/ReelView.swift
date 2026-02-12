@@ -4,11 +4,31 @@ struct ReelView: View {
     let reel: Reel
     let isSpinning: Bool
     let winningRows: Set<Int>
+    let quickSpin: Bool
+    let rowCount: Int
+    let symbolSet: Symbol.GameSymbolSet
 
-    private let cellHeight: CGFloat = Theme.symbolSize + Theme.reelSpacing
-    private let visibleHeight: CGFloat = Theme.symbolSize * 3 + Theme.reelSpacing * 2
-    private let spinSpeed: CGFloat = 1500
-    private let stopDuration: TimeInterval = 0.6
+    // Dynamic sizing based on row count
+    private var symbolSize: CGFloat {
+        rowCount <= 3 ? Theme.symbolSize : 40
+    }
+
+    private var cellHeight: CGFloat {
+        symbolSize + Theme.reelSpacing
+    }
+
+    private var visibleHeight: CGFloat {
+        symbolSize * CGFloat(rowCount) + Theme.reelSpacing * CGFloat(rowCount - 1)
+    }
+
+    private var spinSpeed: CGFloat {
+        quickSpin ? 2500 : 1500
+    }
+
+    private var stopDuration: TimeInterval {
+        quickSpin ? 0.3 : 0.6
+    }
+
     private let stopExtra = 4
 
     @State private var phase: SpinPhase = .idle
@@ -74,10 +94,11 @@ struct ReelView: View {
         }
 
         return VStack(spacing: Theme.reelSpacing) {
-            ForEach(0..<4, id: \.self) { i in
+            ForEach(0..<(rowCount + 1), id: \.self) { i in
                 if i < symbols.count {
                     SymbolView(
                         symbol: symbols[i],
+                        symbolSize: symbolSize,
                         isWinning: phase == .idle && i < reel.symbols.count && winningRows.contains(i)
                     )
                 }
@@ -92,18 +113,21 @@ struct ReelView: View {
         switch phase {
         case .idle:
             var syms = reel.symbols
-            syms.append(Symbol.allSymbols[0])
+            // Append one extra symbol for smooth display
+            if !symbolSet.symbols.isEmpty {
+                syms.append(symbolSet.symbols[0])
+            }
             return (syms, 0)
 
         case .spinning:
-            let allSyms = Symbol.allSymbols
+            let allSyms = symbolSet.symbols
             let cycleHeight = cellHeight * CGFloat(allSyms.count)
             let pos = CGFloat(date.timeIntervalSince(spinStart)) * spinSpeed
             let normPos = ((pos.truncatingRemainder(dividingBy: cycleHeight)) + cycleHeight)
                 .truncatingRemainder(dividingBy: cycleHeight)
             let topIdx = Int(floor(normPos / cellHeight))
             let frac = normPos - CGFloat(topIdx) * cellHeight
-            let symbols = (0..<4).map { i in allSyms[(topIdx + i) % allSyms.count] }
+            let symbols = (0..<(rowCount + 1)).map { i in allSyms[(topIdx + i) % allSyms.count] }
             return (symbols, -frac)
 
         case .stopping:
@@ -111,11 +135,11 @@ struct ReelView: View {
             let progress = min(elapsed / CGFloat(stopDuration), 1.0)
             let eased = 1 - pow(1 - progress, 3)
             let pos = stopFromPos + (stopToPos - stopFromPos) * eased
-            let topIdx = max(0, min(Int(floor(pos / cellHeight)), landingStrip.count - 4))
+            let topIdx = max(0, min(Int(floor(pos / cellHeight)), landingStrip.count - (rowCount + 1)))
             let frac = pos - CGFloat(topIdx) * cellHeight
-            let symbols = (0..<4).map { i in
+            let symbols = (0..<(rowCount + 1)).map { i in
                 let idx = topIdx + i
-                return idx < landingStrip.count ? landingStrip[idx] : Symbol.allSymbols[0]
+                return idx < landingStrip.count ? landingStrip[idx] : (symbolSet.symbols.first ?? Symbol.allSymbols[0])
             }
             return (symbols, -frac)
         }
@@ -125,7 +149,7 @@ struct ReelView: View {
 
     private func beginStop() {
         let now = Date.now
-        let allSyms = Symbol.allSymbols
+        let allSyms = symbolSet.symbols
         let cycleHeight = cellHeight * CGFloat(allSyms.count)
         let pos = CGFloat(now.timeIntervalSince(spinStart)) * spinSpeed
         let normPos = ((pos.truncatingRemainder(dividingBy: cycleHeight)) + cycleHeight)
@@ -134,18 +158,20 @@ struct ReelView: View {
         let frac = normPos - CGFloat(topIdx) * cellHeight
 
         var strip: [Symbol] = []
-        for i in 0..<4 {
+        for i in 0..<(rowCount + 1) {
             strip.append(allSyms[(topIdx + i) % allSyms.count])
         }
         for _ in 0..<stopExtra {
             strip.append(allSyms.randomElement()!)
         }
         strip.append(contentsOf: reel.symbols)
-        strip.append(allSyms.randomElement()!)
+        if let randomSym = allSyms.randomElement() {
+            strip.append(randomSym)
+        }
 
         landingStrip = strip
         stopFromPos = frac
-        stopToPos = CGFloat(4 + stopExtra) * cellHeight
+        stopToPos = CGFloat(rowCount + 1 + stopExtra) * cellHeight
         stopStart = now
         phase = .stopping
     }

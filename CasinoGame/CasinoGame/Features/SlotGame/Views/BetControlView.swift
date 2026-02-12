@@ -9,7 +9,10 @@ struct BetControlView: View {
     var body: some View {
         HStack(spacing: 24) {
             Button {
-                currentBet = max(minBet, currentBet - 10)
+                if currentBet > minBet {
+                    currentBet = max(minBet, currentBet - 10)
+                    HapticManager.shared.betChange()
+                }
             } label: {
                 Image(systemName: "minus.circle.fill")
                     .font(.system(size: 32))
@@ -30,7 +33,10 @@ struct BetControlView: View {
             }
 
             Button {
-                currentBet = min(maxBet, currentBet + 10)
+                if currentBet < maxBet {
+                    currentBet = min(maxBet, currentBet + 10)
+                    HapticManager.shared.betChange()
+                }
             } label: {
                 Image(systemName: "plus.circle.fill")
                     .font(.system(size: 32))

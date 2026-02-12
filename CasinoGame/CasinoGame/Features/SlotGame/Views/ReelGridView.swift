@@ -14,7 +14,10 @@ struct ReelGridView: View {
                 ReelView(
                     reel: reel,
                     isSpinning: isThisReelSpinning,
-                    winningRows: winningRows
+                    winningRows: winningRows,
+                    quickSpin: machine.quickSpinEnabled,
+                    rowCount: machine.gameInfo.rows,
+                    symbolSet: machine.gameInfo.symbolSet
                 )
             }
         }
@@ -35,8 +38,9 @@ struct ReelGridView: View {
                 }
             } else {
                 // Stagger the visual stop left-to-right
+                let staggerDelay = machine.quickSpinEnabled ? 0.12 : 0.25
                 for index in machine.reels.indices {
-                    let delay = Double(index) * 0.25
+                    let delay = Double(index) * staggerDelay
 
                     DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
                         withAnimation(.spring(response: 0.3, dampingFraction: 0.5)) {

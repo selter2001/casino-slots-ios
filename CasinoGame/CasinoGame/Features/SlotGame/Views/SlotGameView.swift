@@ -30,6 +30,19 @@ struct SlotGameView: View {
 
                 Spacer()
 
+                // Quick Spin toggle
+                Button {
+                    if !machine.isSpinning {
+                        machine.quickSpinEnabled.toggle()
+                    }
+                } label: {
+                    Image(systemName: machine.quickSpinEnabled ? "bolt.fill" : "bolt")
+                        .font(.system(size: 20))
+                        .foregroundStyle(machine.quickSpinEnabled ? Theme.gold : .gray)
+                }
+                .disabled(machine.isSpinning)
+                .opacity(machine.isSpinning ? 0.5 : 1.0)
+
                 CoinBalanceView(coins: balance.coins)
             }
             .padding(.horizontal)
@@ -40,7 +53,7 @@ struct SlotGameView: View {
             ZStack {
                 if machine.lastWinAmount > 0 && !machine.isSpinning {
                     VStack(spacing: 4) {
-                        Text("WIN")
+                        Text(machine.lastWinTier?.displayName ?? "WIN")
                             .font(.system(size: 18, weight: .bold, design: .rounded))
                             .foregroundStyle(Theme.gold)
 
@@ -87,14 +100,15 @@ struct SlotGameView: View {
         .background(Theme.background.ignoresSafeArea())
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: machine.lastWinAmount) { old, new in
-            if new > 0 {
-                if new > machine.currentBet * 10 {
-                    HapticManager.shared.bigWin()
-                    SoundManager.shared.bigWin()
-                } else {
-                    HapticManager.shared.win()
-                    SoundManager.shared.win()
-                }
+            if new > 0, let tier = machine.lastWinTier {
+                HapticManager.shared.celebrateWin(tier: tier)
+                SoundManager.shared.celebrateWin(tier: tier)
+            }
+        }
+        .onChange(of: machine.scatterCount) { old, new in
+            if new >= 3 {
+                HapticManager.shared.scatterHit()
+                SoundManager.shared.scatterHit()
             }
         }
     }
