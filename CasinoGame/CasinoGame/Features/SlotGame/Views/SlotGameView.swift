@@ -8,6 +8,8 @@ struct SlotGameView: View {
     @State private var showWinOverlay = false
     @State private var showCelebration = false
     @State private var showPaylines = false
+    @State private var showRescueAlert = false
+    @State private var rescueAmount: Int = 0
 
     private static let numberFormatter: NumberFormatter = {
         let f = NumberFormatter()
@@ -118,11 +120,30 @@ struct SlotGameView: View {
                 }
             }
         }
+        .alert("Rescue Coins!", isPresented: $showRescueAlert) {
+            Button("Thanks!") { }
+        } message: {
+            Text("You're out of coins! Here's \(rescueAmount) coins to keep playing.")
+        }
         .onChange(of: machine.isSpinning) { old, new in
             // Clear overlays when new spin starts
             if new {
                 showPaylines = false
                 showCelebration = false
+            }
+
+            // Check for rescue coins when spin stops
+            if old == true && new == false {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    if let amount = balance.checkAndTriggerRescue() {
+                        rescueAmount = amount
+                        showRescueAlert = true
+
+                        // Trigger notification haptic for rescue
+                        let notification = UINotificationFeedbackGenerator()
+                        notification.notificationOccurred(.warning)
+                    }
+                }
             }
         }
         .onChange(of: machine.lastWinAmount) { old, new in

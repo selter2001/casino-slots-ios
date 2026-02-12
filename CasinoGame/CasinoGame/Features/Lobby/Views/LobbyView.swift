@@ -3,6 +3,7 @@ import SwiftUI
 struct LobbyView: View {
     let balance: CoinBalance
     @Binding var navigationPath: [Route]
+    let streakManager: StreakManager
 
     var body: some View {
         ScrollView {
@@ -19,6 +20,14 @@ struct LobbyView: View {
                 }
                 .padding(.horizontal)
                 .padding(.top)
+
+                // Daily bonus
+                DailyBonusView(balance: balance, streakManager: streakManager)
+                    .padding(.horizontal)
+
+                // Streak progress
+                StreakProgressView(streakManager: streakManager)
+                    .padding(.horizontal)
 
                 // Game cards grid
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 160))], spacing: 16) {
