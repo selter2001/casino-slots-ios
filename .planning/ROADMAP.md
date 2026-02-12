@@ -54,11 +54,11 @@ Plans:
   5. User can toggle Quick Spin mode for faster animations
   6. User sees Wild symbols substitute for any standard symbol and Scatter symbols trigger visual bonuses
 
-**Plans**: TBD (estimated 2-3 plans)
+**Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 02-01: TBD during planning
-- [ ] 02-02: TBD during planning
+- [ ] 02-01-PLAN.md — Game engine: Symbol types (Wild/Scatter), 8 game configs, payline patterns (horizontal/diagonal/V), PayoutCalculator with Wild substitution, WinTier, Quick Spin, escalating haptics + audio
+- [ ] 02-02-PLAN.md — Views + VFX: Lobby for 8 games, variable grid layouts, neon payline highlights, particle win celebrations, Quick Spin toggle UI, win tier display + checkpoint
 
 ### Phase 3: Economy & Retention
 **Goal**: Complete the virtual coin economy with daily bonuses, streak rewards, and rescue mechanics that prevent player depletion.
@@ -105,7 +105,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Architecture | 2/2 | ✅ Complete | 2026-02-12 |
-| 2. Complete Game Roster | 0/TBD | Not started | - |
+| 2. Complete Game Roster | 0/2 | Planned | - |
 | 3. Economy & Retention | 0/TBD | Not started | - |
 | 4. Polish & Submission | 0/TBD | Not started | - |
 
