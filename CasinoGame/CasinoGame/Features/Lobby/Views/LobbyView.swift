@@ -17,6 +17,14 @@ struct LobbyView: View {
                     Spacer()
 
                     CoinBalanceView(coins: balance.coins)
+
+                    Button {
+                        navigationPath.append(.info)
+                    } label: {
+                        Image(systemName: "info.circle")
+                            .font(.title2)
+                            .foregroundStyle(Theme.gold)
+                    }
                 }
                 .padding(.horizontal)
                 .padding(.top)
@@ -39,6 +47,14 @@ struct LobbyView: View {
                     }
                 }
                 .padding(.horizontal)
+
+                // Disclaimer footer
+                Text(Theme.disclaimerText)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 16)
             }
         }
         .background(Theme.background.ignoresSafeArea())

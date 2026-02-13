@@ -16,6 +16,8 @@ struct CasinoGameApp: App {
                             if let gameInfo = GameInfo.allGames.first(where: { $0.id == gameId }) {
                                 SlotGameView(gameInfo: gameInfo, balance: coinBalance)
                             }
+                        case .info:
+                            InfoView()
                         }
                     }
             }

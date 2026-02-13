@@ -36,6 +36,7 @@
 		027 /* StreakManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 127 /* StreakManager.swift */; };
 		028 /* DailyBonusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 128 /* DailyBonusView.swift */; };
 		029 /* StreakProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 129 /* StreakProgressView.swift */; };
+		030 /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 130 /* InfoView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -69,6 +70,7 @@
 		127 /* StreakManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakManager.swift; sourceTree = "<group>"; };
 		128 /* DailyBonusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBonusView.swift; sourceTree = "<group>"; };
 		129 /* StreakProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakProgressView.swift; sourceTree = "<group>"; };
+		130 /* InfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -193,6 +195,7 @@
 				112 /* CoinBalanceView.swift */,
 				128 /* DailyBonusView.swift */,
 				129 /* StreakProgressView.swift */,
+				130 /* InfoView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -343,6 +346,7 @@
 				027 /* StreakManager.swift in Sources */,
 				028 /* DailyBonusView.swift in Sources */,
 				029 /* StreakProgressView.swift in Sources */,
+				030 /* InfoView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

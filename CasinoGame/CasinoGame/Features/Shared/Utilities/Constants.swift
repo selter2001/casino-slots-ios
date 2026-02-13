@@ -25,6 +25,11 @@ enum Theme {
     static let cornerRadius: CGFloat = 16
     static let symbolSize: CGFloat = 50
     static let reelSpacing: CGFloat = 4
+
+    // App info & disclaimers
+    static let disclaimerText = "This game does not offer real money gambling or an opportunity to win real money or prizes"
+    static let disclaimerFull = "This game does not offer real money gambling or an opportunity to win real money or prizes. All coins are virtual and for entertainment purposes only. This app is intended for adult audiences (17+) for amusement purposes only."
+    static let appVersion = "1.0.0"
 }
 
 // Color extension for hex initialization
