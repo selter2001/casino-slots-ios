@@ -6,23 +6,23 @@ See: .planning/PROJECT.md (updated 2026-02-12)
 
 **Core value:** Satisfying, polished slot machine experience — smooth spinning animations, rewarding win feedback (haptics, visuals, sound), and compelling lobby that makes players want to try every machine.
 
-**Current focus:** Phase 3 complete — Ready for Phase 4 (Polish & Submission)
+**Current focus:** Phase 4 in progress — App Store compliance complete, screenshots/assets next
 
 ## Current Position
 
-Phase: 3 of 4 (Economy & Retention) — COMPLETED
-Plan: 2 of 2 in current phase — COMPLETED
-Status: Phase complete, ready for Phase 4 planning
-Last activity: 2026-02-13 — Completed 03-02-PLAN.md (Economy views + checkpoint approved)
+Phase: 4 of 4 (Polish & Submission) — IN PROGRESS
+Plan: 1 of 2 in current phase — COMPLETED
+Status: In progress
+Last activity: 2026-02-13 — Completed 04-01-PLAN.md (Compliance disclaimers + privacy manifest)
 
-Progress: [████████████████████░░░░] 75%
+Progress: [████████████████████████░] 87%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
-- Average duration: ~9 minutes
-- Total execution time: ~1.0 hours
+- Total plans completed: 7
+- Average duration: ~8 minutes
+- Total execution time: ~1.1 hours
 
 **By Phase:**
 
@@ -31,6 +31,7 @@ Progress: [████████████████████░░░
 | 01-foundation-architecture | 2 | ~33min | ~17min |
 | 02-complete-game-roster | 2 | ~19min | ~10min |
 | 03-economy-retention | 2 | ~8min | ~4min |
+| 04-polish-submission | 1 | ~4min | ~4min |
 
 **Recent Trend:**
 - Plan 01-01: 8min (scaffold + engine)
@@ -39,7 +40,8 @@ Progress: [████████████████████░░░
 - Plan 02-02: ~10min (views + VFX + checkpoint fixes)
 - Plan 03-01: ~3min (economy data models)
 - Plan 03-02: ~5min (economy views + checkpoint)
-- Trend: Velocity improving significantly, patterns well-established
+- Plan 04-01: ~4min (compliance + privacy manifest)
+- Trend: Velocity extremely high, patterns well-established
 
 *Updated after each plan completion*
 
@@ -102,6 +104,12 @@ Recent decisions affecting current work:
 - 0.5s delay before rescue check to let spin animations settle
 - Two-state view pattern for daily bonus (claimable vs countdown)
 
+**From Plan 04-01:**
+- Disclaimer in lobby footer: Always visible on scroll, meets Apple Guideline 5.3 prominence requirement
+- UserDefaults API reason CA92.1: Declares read/write access for streak data, coin balance, settings
+- Route.info navigation: Pattern for system screens (about, settings, help)
+- Theme constants for disclaimers: Reusable compliance text across multiple screens
+
 ### Pending Todos
 
 None yet.
@@ -112,9 +120,9 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-02-13 (phase 3 execution complete)
-Stopped at: Phase 3 complete, ready for Phase 4 planning
-Resume command: `/gsd:plan-phase 4`
+Last session: 2026-02-13 (phase 4 plan 1 execution)
+Stopped at: Plan 04-01 complete, 1 of 2 plans in Phase 4 done
+Resume file: .planning/phases/04-polish-submission/04-02-PLAN.md
 
 ---
 *State initialized: 2026-02-12*

@@ -96,7 +96,7 @@ Plans:
 **Plans**: 2 plans in 2 waves
 
 Plans:
-- [ ] 04-01-PLAN.md — Compliance code: disclaimers in lobby + info screen, PrivacyInfo.xcprivacy manifest, zero-warning build
+- [x] 04-01-PLAN.md — Compliance code: disclaimers in lobby + info screen, PrivacyInfo.xcprivacy manifest, zero-warning build
 - [ ] 04-02-PLAN.md — Validation: Instruments profiling on device, App Store Connect config (17+ age rating), TestFlight beta with 5+ testers
 
 ## Progress
@@ -109,7 +109,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation & Architecture | 2/2 | ✅ Complete | 2026-02-12 |
 | 2. Complete Game Roster | 2/2 | ✅ Complete | 2026-02-12 |
 | 3. Economy & Retention | 2/2 | ✅ Complete | 2026-02-13 |
-| 4. Polish & Submission | 0/2 | In Progress | - |
+| 4. Polish & Submission | 1/2 | In Progress | - |
 
 ---
 *Roadmap created: 2026-02-12*
